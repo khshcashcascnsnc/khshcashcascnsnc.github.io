@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Realty — Buyer's Agent Landing Page Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0f172a; background: #f8fafc; line-height: 1.6; }
+    .demo-bar { background: #0b1120; color: #fff; padding: 10px 20px; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; }
+    .demo-bar a { color: #34d399; text-decoration: none; font-weight: 600; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 18px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 1.3rem; font-weight: 800; color: #0f172a; }
+    .brand span { color: #0284c7; }
+    .hero { background: linear-gradient(120deg, #0f172a, #1e3a5f); color: #fff; padding: 72px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .hero h1 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.18; margin-bottom: 14px; }
+    .hero p { color: #cbd5e1; margin-bottom: 24px; }
+    .stats { display: flex; gap: 28px; }
+    .stats strong { display: block; font-size: 1.5rem; color: #38bdf8; }
+    .stats span { font-size: 0.85rem; color: #cbd5e1; }
+    .lead-form { background: #fff; color: #0f172a; padding: 26px; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .lead-form h3 { margin-bottom: 14px; }
+    .lead-form input, .lead-form select { width: 100%; padding: 11px 12px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    .lead-form button { width: 100%; padding: 12px; background: #0284c7; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    .lead-form button:hover { background: #0369a1; }
+    .section { padding: 60px 0; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; }
+    .filter-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .prop { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .prop-img { height: 160px; background: linear-gradient(135deg, #bae6fd, #e0f2fe); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0369a1; }
+    .prop-body { padding: 18px; }
+    .price { font-size: 1.2rem; font-weight: 800; color: #0284c7; margin-bottom: 4px; }
+    .msg { display: none; margin-top: 10px; padding: 10px; background: #ecfdf5; color: #065f46; border-radius: 8px; font-size: 0.9rem; }
+    @media (max-width: 820px) { .hero-grid, .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Live Demo by ThienDev (Portfolio Sample)</span>
+    <a href="../index.html">← Back to Portfolio</a>
+  </div>
+  <header>
+    <div class="container nav">
+      <div class="brand">Apex<span>Realty</span></div>
+      <strong>Adelaide &amp; Metro Buyer's Agent</strong>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Buy Smarter. Off-Market Homes &amp; Investment Properties.</h1>
+        <p>We negotiate directly with sellers so you never overpay—saving our clients an average of $38,000 per purchase.</p>
+        <div class="stats">
+          <div><strong>140+</strong><span>Properties Secured</span></div>
+          <div><strong>$38k</strong><span>Avg. Client Savings</span></div>
+          <div><strong>4.9★</strong><span>Verified Reviews</span></div>
+        </div>
+      </div>
+      <form class="lead-form" id="leadForm">
+        <h3>Request a Free Buyer Consultation</h3>
+        <input type="text" placeholder="Your Full Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <select required>
+          <option value="">Target Budget Range</option>
+          <option>$500k – $800k</option>
+          <option>$800k – $1.2M</option>
+          <option>$1.2M+</option>
+        </select>
+        <button type="submit">Get Free Strategy Call</button>
+        <div class="msg" id="leadMsg">Thanks! Demo inquiry received — ready to connect to your CRM or email.</div>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>Recent Off-Market Acquisitions</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-type="all">All</button>
+        <button class="filter-btn" data-type="house">Family Homes</button>
+        <button class="filter-btn" data-type="invest">Investments</button>
+      </div>
+      <div class="grid" id="propGrid">
+        <div class="prop" data-type="house">
+          <div class="prop-img">4 Bed • 2 Bath • Coastal</div>
+          <div class="prop-body"><div class="price">$895,000</div><strong>Glenelg North Residence</strong><p style="color:#64748b;font-size:.9rem;">Secured off-market in 11 days.</p></div>
+        </div>
+        <div class="prop" data-type="invest">
+          <div class="prop-img">Dual Income • 6.2% Yield</div>
+          <div class="prop-body"><div class="price">$640,000</div><strong>Norwood Townhouse</strong><p style="color:#64748b;font-size:.9rem;">Negotiated $42k below valuation.</p></div>
+        </div>
+        <div class="prop" data-type="house">
+          <div class="prop-img">3 Bed • Renovated Villa</div>
+          <div class="prop-body"><div class="price">$1,120,000</div><strong>Unley Park Character Home</strong><p style="color:#64748b;font-size:.9rem;">Private pre-auction settlement.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.getElementById('leadForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('leadMsg').style.display = 'block';
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const type = btn.dataset.type;
+        document.querySelectorAll('.prop').forEach(card => {
+          card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
